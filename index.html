@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Predictive Maintenance Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">PM</span><span>Maintain<span class="muted">IQ</span></span></div>
+    <div class="nav-label">WORKSPACE</div>
+    <a class="nav active" href="#overview">▦ <span>Overview</span></a>
+    <a class="nav" href="#machines">▤ <span>Machines</span></a>
+    <a class="nav" href="#alerts">⚠ <span>Alerts</span><span class="nav-count" id="navAlertCount">0</span></a>
+    <div class="sidebar-bottom">
+      <div class="live-indicator"><span></span> Live monitoring</div>
+      <small>Predictive Maintenance<br>Dashboard · Demo</small>
+    </div>
+  </aside>
+
+  <main class="main" id="overview">
+    <header class="topbar">
+      <div><div class="eyebrow">INDUSTRIAL MONITORING</div><h1>Predictive Maintenance</h1><p class="subtitle">Monitor equipment health and catch issues before they cause downtime.</p></div>
+      <div class="top-actions"><span class="system-status"><i></i> System online</span><div class="avatar">AD</div></div>
+    </header>
+
+    <section class="metrics">
+      <article class="metric-card"><div class="metric-top"><span>Machines monitored</span><span class="metric-icon blue">▤</span></div><strong id="machineTotal">6</strong><small>Across production floor</small></article>
+      <article class="metric-card"><div class="metric-top"><span>Healthy machines</span><span class="metric-icon green">✓</span></div><strong id="healthyTotal">4</strong><small>Operating normally</small></article>
+      <article class="metric-card"><div class="metric-top"><span>Active alerts</span><span class="metric-icon orange">⚠</span></div><strong id="alertTotal">1</strong><small>Require attention</small></article>
+      <article class="metric-card"><div class="metric-top"><span>Average health</span><span class="metric-icon purple">⌁</span></div><strong id="avgHealth">91<span class="unit">%</span></strong><small>Overall equipment score</small></article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel chart-panel">
+        <div class="panel-heading"><div><h2>Equipment sensor trends</h2><p>Live vibration readings · mm/s</p></div><span class="live-pill"><i></i> LIVE</span></div>
+        <div class="chart-legend"><span><i class="legend-line"></i> Vibration</span><span class="threshold-key">Warning threshold: 7.0 mm/s</span></div>
+        <canvas id="trendChart" height="220" aria-label="Live vibration trend chart"></canvas>
+        <div class="chart-foot"><span>Last 20 readings</span><span id="lastUpdated">Updated just now</span></div>
+      </article>
+
+      <article class="panel health-panel">
+        <div class="panel-heading"><div><h2>Overall machine health</h2><p>Current health score</p></div><span class="tiny-badge">LIVE</span></div>
+        <div class="health-ring" id="healthRing"><div><strong id="ringValue">91%</strong><small>Average health</small></div></div>
+        <div class="health-breakdown"><div><span><i class="dot green-dot"></i> Healthy</span><b id="healthyBreakdown">4</b></div><div><span><i class="dot yellow-dot"></i> Warning</span><b id="warningBreakdown">1</b></div><div><span><i class="dot red-dot"></i> Critical</span><b id="criticalBreakdown">1</b></div></div>
+      </article>
+    </section>
+
+    <section class="panel machine-panel" id="machines">
+      <div class="panel-heading machine-heading"><div><h2>Machine status</h2><p>Live equipment condition and predicted maintenance</p></div><span class="updated-label">Auto-refreshes every 3 seconds</span></div>
+      <div class="table-wrap"><table><thead><tr><th>MACHINE</th><th>HEALTH</th><th>TEMPERATURE</th><th>VIBRATION</th><th>EST. SERVICE</th><th>STATUS</th></tr></thead><tbody id="machineRows"></tbody></table></div>
+    </section>
+
+    <section class="panel alerts-panel" id="alerts">
+      <div class="panel-heading"><div><h2>Recent alerts</h2><p>Events generated from sensor readings</p></div><button class="clear-btn" id="clearAlerts">Clear visible alerts</button></div>
+      <div id="alertList" class="alert-list"></div>
+    </section>
+    <footer>MaintainIQ · Predictive Maintenance Demo <span>Sensor values are simulated for demonstration.</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
